@@ -43,4 +43,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     // Initial check for active link on page load
     window.dispatchEvent(new Event('scroll'));
+
+    // Function to calculate age
+    function calculateAge(birthDateString) {
+        const birthDate = new Date(birthDateString);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const m = today.getMonth() - birthDate.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        return age;
+    }
+
+    // Set the birth date
+    const myBirthDate = "2005-06-16"; // YYYY-MM-DD format
+
+    // Get the element to display age
+    const ageElement = document.getElementById("age");
+
+    // Calculate and display age if the element exists
+    if (ageElement) {
+        ageElement.textContent = calculateAge(myBirthDate);
+    }
 });

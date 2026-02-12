@@ -138,13 +138,19 @@ p {
     padding: 80px 0;
 }
 
+#skills {
+    padding: 120px 0; /* Make skills section proportionally higher */
+}
+
 .bg-dark {
     background-color: var(--bg-light);
 }
 
 /* Header & Navigation */
 header {
-    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://via.placeholder.com/1500x800?text=Futuristic+Background') no-repeat center center/cover;
+    background: linear-gradient(135deg, rgba(0, 188, 212, 0.7), rgba(255, 64, 129, 0.7)),
+                linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460);
+    background-size: 400% 400%; /* For animating the gradient */
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -152,7 +158,20 @@ header {
     align-items: center;
     position: relative;
     text-align: center;
-    overflow: hidden; /* For particles/animations if added later */
+    overflow: hidden;
+    animation: gradientAnimation 15s ease infinite; /* Apply animation */
+}
+
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 nav {
@@ -163,7 +182,7 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--spacing-md) var(--spacing-lg);
+    padding: 15px var(--spacing-lg); /* Slightly reduced vertical padding */
     background-color: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(5px);
     z-index: 1000;
@@ -172,9 +191,10 @@ nav {
 
 nav .logo a {
     font-family: var(--font-heading);
-    font-size: 1.8em;
+    font-size: 2.2em; /* Slightly larger */
     font-weight: 700;
     color: var(--primary-color);
+    text-shadow: 0 0 8px rgba(0, 188, 212, 0.7); /* Subtle glow effect */
 }
 
 .nav-links {
@@ -319,6 +339,8 @@ nav .logo a {
     box-shadow: 0 5px 15px rgba(0,0,0,0.3);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
 }
 
 .project-card:hover {
@@ -343,6 +365,7 @@ nav .logo a {
     padding: 0 var(--spacing-md);
     font-size: 0.95em;
     color: rgba(255, 255, 255, 0.7);
+    text-align: justify;
 }
 
 .project-links {
@@ -350,7 +373,8 @@ nav .logo a {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
-    justify-content: flex-start;
+    justify-content:space-between;
+    margin-top: auto;
 }
 
 /* Contact Section */
